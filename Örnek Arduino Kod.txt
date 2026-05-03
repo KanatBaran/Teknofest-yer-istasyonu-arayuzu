@@ -1,0 +1,61 @@
+#include <SoftwareSerial.h>
+
+
+//durum degiskenleri
+float syc = 0, gsb_irtifa = 0, enlem= 37.87425528270441, boylam = 32.493648881146235, sicaklik = 0, nem = 0, gate = 0.0, ivme_x =0.0, ivme_y = 0.0, ivme_z =0.0, jiroskop_x = 0.0, jiroskop_y = 0.0, jiroskop_z = 0.0;
+
+void setup() {
+  
+  Serial.begin(115200);
+
+}
+
+void loop() {
+  
+  Serial.print(syc); //Paket numarasi
+  Serial.print("*");
+  Serial.print(gsb_irtifa);
+  Serial.print("*");
+  Serial.print(enlem, 6);
+  Serial.print("*");
+  Serial.print(boylam, 6);
+  Serial.print("*");
+  Serial.print(sicaklik);
+  Serial.print("*");
+  Serial.print(nem);
+  Serial.print("*");
+  Serial.print(gate);
+  Serial.print("*");
+  Serial.print(ivme_x);
+  Serial.print("*");
+  Serial.print(ivme_y);
+  Serial.print("*");
+  Serial.print(ivme_z);
+  Serial.print("*");
+  Serial.print(jiroskop_x);
+  Serial.print("*");
+  Serial.print(jiroskop_y);
+  Serial.print("*");
+  Serial.print(jiroskop_z);
+  Serial.print("*");
+  Serial.print("|");
+  delay(200);
+
+  if(jiroskop_x == 360)
+  {
+    jiroskop_x = 0;
+    jiroskop_y = 0;
+    jiroskop_z = 0;
+  }
+  else
+  {
+    jiroskop_x = jiroskop_x + 10;
+    //y++;
+    //z++;
+  }
+
+  syc++;
+  gsb_irtifa= 5 + gsb_irtifa;
+  sicaklik = sicaklik - 1;
+  nem +=1.5; 
+}
